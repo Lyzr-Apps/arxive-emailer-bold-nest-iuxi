@@ -1,0 +1,55 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Research Query & Email",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Research Digest Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "69a019f04a126db304041470"
+    },
+    {
+      "id": "arxiv_agent",
+      "type": "Agent",
+      "label": "ArXiv Fetch Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a019dbd3c3061698671878"
+    },
+    {
+      "id": "email_agent",
+      "type": "Agent",
+      "label": "Email Delivery Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a019dcd43403a91b3328b5"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Digest Result",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "manager_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "arxiv_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "email_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "output_node"
+    }
+  ]
+}

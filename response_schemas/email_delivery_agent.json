@@ -1,0 +1,22 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "69a019dcd43403a91b3328b5",
+  "description": "Sends the compiled research digest email to the user's specified email address via Gmail, formatting the summaries into a clean, readable email body.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "recipient_email": "string",
+    "subject": "string",
+    "message": "string",
+    "papers_included": "number"
+  },
+  "example_response": {
+    "status": "sent",
+    "recipient_email": "researcher@example.com",
+    "subject": "ArXiv Research Digest: Large Language Models - 2026-02-26",
+    "message": "Email sent successfully to researcher@example.com",
+    "papers_included": 10
+  }
+}

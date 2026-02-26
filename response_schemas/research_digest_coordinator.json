@@ -1,0 +1,58 @@
+{
+  "agent_name": "Research Digest Coordinator",
+  "agent_id": "69a019f04a126db304041470",
+  "description": "Coordinates the paper fetching and email delivery workflow. Routes search queries to the ArXiv agent, synthesizes paper summaries from returned metadata, compiles the final digest, and triggers the email agent to deliver it.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "digest": {
+      "topic": "string",
+      "category": "string",
+      "total_papers": "number",
+      "papers": [
+        {
+          "title": "string",
+          "authors": ["string"],
+          "summary": "string",
+          "abstract": "string",
+          "published_date": "string",
+          "arxiv_url": "string",
+          "categories": ["string"]
+        }
+      ]
+    },
+    "email_status": {
+      "sent": "boolean",
+      "recipient": "string",
+      "message": "string"
+    },
+    "status": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "digest": {
+      "topic": "Large Language Models",
+      "category": "cs.AI",
+      "total_papers": 5,
+      "papers": [
+        {
+          "title": "Scaling Laws for Neural Language Models",
+          "authors": ["Jared Kaplan", "Sam McCandlish"],
+          "summary": "This paper establishes empirical scaling laws for language model performance as a function of model size, dataset size, and compute budget. The authors find smooth power-law relationships that enable predictive modeling of performance improvements.",
+          "abstract": "We study empirical scaling laws for language model performance on the cross-entropy loss...",
+          "published_date": "2020-01-23",
+          "arxiv_url": "https://arxiv.org/abs/2001.08361",
+          "categories": ["cs.LG", "cs.AI"]
+        }
+      ]
+    },
+    "email_status": {
+      "sent": true,
+      "recipient": "researcher@example.com",
+      "message": "Digest sent successfully"
+    },
+    "status": "success",
+    "message": "Generated digest with 5 papers and sent to researcher@example.com"
+  }
+}

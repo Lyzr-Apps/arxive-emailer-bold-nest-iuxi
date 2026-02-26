@@ -1,0 +1,66 @@
+{
+  "agent_name": "Research Digest Coordinator",
+  "agent_id": "69a019f04a126db304041470",
+  "description": "Coordinates the paper fetching and email delivery workflow. Routes search queries to the ArXiv agent, synthesizes paper summaries from returned metadata, compiles the final digest, and triggers the email agent to deliver it.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "digest": {
+      "topic": "string",
+      "category": "string",
+      "total_papers": "number",
+      "papers": [
+        {
+          "title": "string",
+          "authors": [
+            "string"
+          ],
+          "summary": "string",
+          "abstract": "string",
+          "published_date": "string",
+          "arxiv_url": "string",
+          "categories": [
+            "string"
+          ]
+        }
+      ]
+    },
+    "email_status": {
+      "sent": "boolean",
+      "recipient": "string",
+      "message": "string"
+    },
+    "status": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "digest": {
+      "topic": "sample string",
+      "category": "sample string",
+      "total_papers": 0,
+      "papers": [
+        {
+          "title": "sample string",
+          "authors": [
+            "sample string"
+          ],
+          "summary": "sample string",
+          "abstract": "sample string",
+          "published_date": "sample string",
+          "arxiv_url": "sample string",
+          "categories": [
+            "sample string"
+          ]
+        }
+      ]
+    },
+    "email_status": {
+      "sent": false,
+      "recipient": "sample string",
+      "message": "sample string"
+    },
+    "status": "sample string",
+    "message": "sample string"
+  }
+}

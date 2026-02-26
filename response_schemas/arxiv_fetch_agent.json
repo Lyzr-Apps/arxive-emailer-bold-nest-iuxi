@@ -1,0 +1,38 @@
+{
+  "agent_name": "ArXiv Fetch Agent",
+  "agent_id": "69a019dbd3c3061698671878",
+  "description": "Searches ArXiv for the latest papers matching user-specified keywords/categories, retrieves paper metadata including titles, authors, abstracts, and publication dates.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "papers": [
+      {
+        "title": "string",
+        "authors": ["string"],
+        "abstract": "string",
+        "published_date": "string",
+        "arxiv_url": "string",
+        "categories": ["string"]
+      }
+    ],
+    "total_results": "number",
+    "search_query": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "papers": [
+      {
+        "title": "Attention Is All You Need",
+        "authors": ["Ashish Vaswani", "Noam Shazeer"],
+        "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks...",
+        "published_date": "2017-06-12",
+        "arxiv_url": "https://arxiv.org/abs/1706.03762",
+        "categories": ["cs.CL", "cs.AI"]
+      }
+    ],
+    "total_results": 1,
+    "search_query": "transformer attention mechanism",
+    "message": "Found 1 paper matching the query"
+  }
+}

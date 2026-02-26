@@ -1,0 +1,38 @@
+{
+  "agents": {
+    "arxiv_fetch_agent": {
+      "agent_id": "69a019dbd3c3061698671878",
+      "name": "ArXiv Fetch Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "tools": ["ARXIV__SEARCH_PAPERS", "ARXIV__GET_PAPER_METADATA"],
+      "tool_source": "aci"
+    },
+    "email_delivery_agent": {
+      "agent_id": "69a019dcd43403a91b3328b5",
+      "name": "Email Delivery Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "tool_source": "composio"
+    },
+    "research_digest_coordinator": {
+      "agent_id": "69a019f04a126db304041470",
+      "name": "Research Digest Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "managed_agents": [
+        "69a019dbd3c3061698671878",
+        "69a019dcd43403a91b3328b5"
+      ]
+    }
+  },
+  "primary_agent_id": "69a019f04a126db304041470",
+  "workflow_type": "manager-subagent"
+}
